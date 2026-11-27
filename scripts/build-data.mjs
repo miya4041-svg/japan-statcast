@@ -80,6 +80,26 @@ async function build(season) {
       out[key].push({ ...r, id, name: first ? `${first} ${last}` : info.name, team: tm.get(info.team) || "", extra: !!info.extra, pos: info.pos || "" });
     }
   }
+  // MLB Stats API から従来型の成績(打率・本塁打・打点、勝敗など)を追加
+  const all = [...new Set([...out.batters, ...out.pitchers].map((r) => r.id))];
+  const st = new Map();
+  if (all.length) {
+    const j = JSON.parse(await get(`https://statsapi.mlb.com/api/v1/people?personIds=${all.join(",")}&hydrate=stats(group=[hitting,pitching],type=[season],season=${season})`));
+    for (const p of j.people) {
+      for (const s of p.stats || []) {
+        const sp = s.splits?.[0]?.stat;
+        if (sp) st.set(`${p.id}:${s.group.displayName}`, sp);
+      }
+    }
+  }
+  for (const r of out.batters) {
+    const s = st.get(`${r.id}:hitting`) || {};
+    Object.assign(r, { g: s.gamesPlayed, avg: s.avg, hr: s.homeRuns, rbi: s.rbi, h: s.hits, sb: s.stolenBases, ops: s.ops });
+  }
+  for (const r of out.pitchers) {
+    const s = st.get(`${r.id}:pitching`) || {};
+    Object.assign(r, { w: s.wins, l: s.losses, sv: s.saves, so: s.strikeOuts });
+  }
   return out;
 }
 
