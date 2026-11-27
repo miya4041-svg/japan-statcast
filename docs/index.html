@@ -45,8 +45,8 @@ a{color:var(--acc)}
 </footer>
 <script>
 const COLS = {
-  batters: [["name","選手","s"],["team","球団","s"],["pos","守備","s"],["pa","打席"],["exit_velocity_avg","平均打球速度(mph)",1],["launch_angle_avg","平均打球角度(°)",1],["barrel_batted_rate","Barrel%",1],["hard_hit_percent","HardHit%",1],["sweet_spot_percent","SweetSpot%",1],["xba","xBA",3],["xslg","xSLG",3],["xwoba","xwOBA",3],["k_percent","K%",1],["bb_percent","BB%",1],["sprint_speed","走力(ft/s)",1]],
-  pitchers: [["name","選手","s"],["team","球団","s"],["pos","守備","s"],["p_formatted_ip","投球回"],["p_era","ERA",2],["xera","xERA",2],["p_k_percent","K%",1],["p_bb_percent","BB%",1],["exit_velocity_avg","被平均打球速度(mph)",1],["barrel_batted_rate","被Barrel%",1],["hard_hit_percent","被HardHit%",1],["xba","被xBA",3],["xslg","被xSLG",3],["xwoba","被xwOBA",3]]
+  batters: [["name","選手","s"],["team","球団","s"],["pos","守備","s"],["g","試合"],["pa","打席"],["avg","打率"],["hr","本塁打"],["rbi","打点"],["h","安打"],["sb","盗塁"],["ops","OPS"],["exit_velocity_avg","平均打球速度(mph)",1],["launch_angle_avg","平均打球角度(°)",1],["barrel_batted_rate","Barrel%",1],["hard_hit_percent","HardHit%",1],["sweet_spot_percent","SweetSpot%",1],["xba","xBA",3],["xslg","xSLG",3],["xwoba","xwOBA",3],["k_percent","K%",1],["bb_percent","BB%",1],["sprint_speed","走力(ft/s)",1]],
+  pitchers: [["name","選手","s"],["team","球団","s"],["pos","守備","s"],["w","勝"],["l","敗"],["sv","S"],["p_formatted_ip","投球回"],["so","奪三振"],["p_era","ERA",2],["xera","xERA",2],["p_k_percent","K%",1],["p_bb_percent","BB%",1],["exit_velocity_avg","被平均打球速度(mph)",1],["barrel_batted_rate","被Barrel%",1],["hard_hit_percent","被HardHit%",1],["xba","被xBA",3],["xslg","被xSLG",3],["xwoba","被xwOBA",3]]
 };
 let D, kind = "batters", sortKey = null, dir = -1;
 const $ = (id) => document.getElementById(id);
